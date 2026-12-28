@@ -80,6 +80,8 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > TMessagesProj/config/exteraGram.jks
             echo "Using keystore from repository secrets"
           else
+            # keytool creates a PKCS12 keystore by default, which requires the key password to match the store password
+            KEYPASS="$STORE_PASSWORD"
             keytool -genkeypair -v \
               -keystore TMessagesProj/config/exteraGram.jks \
               -alias "$ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
