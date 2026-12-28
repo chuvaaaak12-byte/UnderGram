@@ -12,8 +12,8 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
-    <string name="Preferences">exteraGram Preferences</string>
+    <string name="exteraAppName" translatable="false">UnderGram</string>
+    <string name="Preferences">UnderGram Preferences</string>
 
     <!-- Main Menu -->
     <string name="Links">Links</string>
@@ -1460,4 +1460,40 @@
     <string name="MessageExportStickerToSavedMessages">Sticker sent to **Saved Messages**.</string>
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
+
+    <!-- UnderGram -->
+    <string name="UnderGramDeletedMessages">Deleted Messages</string>
+    <string name="UnderGramDeletedMessagesInfo">Local archive of messages deleted after they reached this device. Only messages that were already loaded on this phone can be captured.</string>
+    <string name="UnderGramDeletedEmpty">No deleted messages yet</string>
+    <string name="UnderGramDeletedEmptyInfo">Messages removed from chats on this device will show up here.</string>
+    <string name="UnderGramDeletedClear">Clear archive</string>
+    <string name="UnderGramDeletedClearConfirm">Clear the deleted messages archive?</string>
+    <string name="UnderGramDeletedUnknownDialog">Unknown chat</string>
+    <string name="UnderGramDeletedMedia">Media</string>
+    <string name="UnderGramDeletedService">Service message</string>
+    <string name="UnderGramMaskOtherPhones">Mask Other Users\' Phone Numbers</string>
+    <string name="UnderGramMaskOtherPhonesInfo">Hides phone numbers of other people in profiles and contact lists on this device. It does not change what other people see.</string>
+    <string name="UnderGramFont">Font</string>
+    <string name="UnderGramFontDefault">Default (Telegram)</string>
+    <string name="UnderGramFontInter">Inter</string>
+    <string name="UnderGramFontManrope">Manrope</string>
+    <string name="UnderGramFontRubik">Rubik</string>
+    <string name="UnderGramFontJetBrainsMono">JetBrains Mono</string>
+    <string name="UnderGramFontInfo">Font family used across the app. Applied immediately.</string>
+    <string name="UnderGramDelete">Delete</string>
+    <string name="UnderGramCopied">Copied to clipboard</string>
+    <string name="UnderGramSender">From</string>
+    <string name="UnderGramDate">Date</string>
+    <string name="UnderGramMediaPhoto">Photo</string>
+    <string name="UnderGramMediaVideo">Video</string>
+    <string name="UnderGramMediaAudio">Audio</string>
+    <string name="UnderGramMediaVoice">Voice message</string>
+    <string name="UnderGramMediaRound">Video message</string>
+    <string name="UnderGramMediaDocument">Document</string>
+    <string name="UnderGramMediaSticker">Sticker</string>
+    <string name="UnderGramMediaGif">GIF</string>
+    <string name="UnderGramMediaLocation">Location</string>
+    <string name="UnderGramMediaContact">Contact</string>
+    <string name="UnderGramMediaPoll">Poll</string>
+    <string name="UnderGramMediaOther">Media</string>
 </resources>

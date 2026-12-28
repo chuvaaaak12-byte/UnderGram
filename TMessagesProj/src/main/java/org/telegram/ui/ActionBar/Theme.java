@@ -1679,7 +1679,7 @@ public class Theme {
             if (isDark != UNKNOWN) {
                 return isDark == DARK;
             }
-            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name)) {
+            if ("Dark Blue".equals(name) || "Night".equals(name) || "Monet Dark".equals(name) || "Monet Black".equals(name) || "UnderGram Blue".equals(name) || "Laser".equals(name) || "Ember".equals(name) || "Cove".equals(name) || "Marple".equals(name)) {
                 isDark = DARK;
             } else if ("Blue".equals(name) || "Arctic Blue".equals(name) || "Day".equals(name) || "Monet Light".equals(name)) {
                 isDark = LIGHT;
@@ -4111,6 +4111,57 @@ public class Theme {
         themes.add(themeInfo);
         themesDict.put("Night", themeInfo);
 
+        // UnderGram built-in themes
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "UnderGram Blue";
+        themeInfo.assetName = "undergram_blue.attheme";
+        themeInfo.previewBackgroundColor = 0xff070b12;
+        themeInfo.previewInColor = 0xff16202e;
+        themeInfo.previewOutColor = 0xff124078;
+        themeInfo.sortIndex = 10;
+        themes.add(themeInfo);
+        themesDict.put("UnderGram Blue", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Laser";
+        themeInfo.assetName = "undergram_laser.attheme";
+        themeInfo.previewBackgroundColor = 0xff12052a;
+        themeInfo.previewInColor = 0xff35106b;
+        themeInfo.previewOutColor = 0xff6a0dad;
+        themeInfo.sortIndex = 11;
+        themes.add(themeInfo);
+        themesDict.put("Laser", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Ember";
+        themeInfo.assetName = "undergram_ember.attheme";
+        themeInfo.previewBackgroundColor = 0xff201e1f;
+        themeInfo.previewInColor = 0xff2a2324;
+        themeInfo.previewOutColor = 0xff8e1f35;
+        themeInfo.sortIndex = 12;
+        themes.add(themeInfo);
+        themesDict.put("Ember", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Cove";
+        themeInfo.assetName = "undergram_cove.attheme";
+        themeInfo.previewBackgroundColor = 0xff05192a;
+        themeInfo.previewInColor = 0xff0e3049;
+        themeInfo.previewOutColor = 0xff0b5c9e;
+        themeInfo.sortIndex = 13;
+        themes.add(themeInfo);
+        themesDict.put("Cove", themeInfo);
+
+        themeInfo = new ThemeInfo();
+        themeInfo.name = "Marple";
+        themeInfo.assetName = "undergram_marple.attheme";
+        themeInfo.previewBackgroundColor = 0xff1c0910;
+        themeInfo.previewInColor = 0xff33121e;
+        themeInfo.previewOutColor = 0xffa32144;
+        themeInfo.sortIndex = 14;
+        themes.add(themeInfo);
+        themesDict.put("Marple", themeInfo);
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             themeInfo = new ThemeInfo();
             themeInfo.name = "Monet Light";
@@ -4194,7 +4245,9 @@ public class Theme {
             final ThemeInfo themeDarkBlue = themesDict.get("Dark Blue");
 
             String theme = preferences.getString("theme", null);
-            if ("Default".equals(theme)) {
+            if (theme == null) {
+                applyingTheme = themesDict.get("UnderGram Blue");
+            } else if ("Default".equals(theme)) {
                 applyingTheme = themesDict.get("Blue");
                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if ("Dark".equals(theme)) {
@@ -4210,7 +4263,9 @@ public class Theme {
             }
 
             theme = preferences.getString("nighttheme", null);
-            if ("Default".equals(theme)) {
+            if (theme == null) {
+                currentNightTheme = themesDict.get("UnderGram Blue");
+            } else if ("Default".equals(theme)) {
                 applyingTheme = themesDict.get("Blue");
                 applyingTheme.currentAccentId = DEFALT_THEME_ACCENT_ID;
             } else if ("Dark".equals(theme)) {

@@ -12,8 +12,8 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
-    <string name="Preferences">Настройки exteraGram</string>
+    <string name="exteraAppName" translatable="false">UnderGram</string>
+    <string name="Preferences">Настройки UnderGram</string>
 
     <!-- Главное меню -->
     <string name="Links">Ссылки</string>
@@ -1414,4 +1414,40 @@
     <string name="MaximumReactionsGroupValue_many">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupValue_other">%d реакций на сообщение</string>
     <string name="MaximumReactionsGroupInfo">Ограничьте количество разных реакций, которые можно поставить на сообщение, включая уже отправленные.</string>
+
+    <!-- UnderGram -->
+    <string name="UnderGramDeletedMessages">Удалённые сообщения</string>
+    <string name="UnderGramDeletedMessagesInfo">Локальный архив сообщений, удалённых после получения. Захватываются только сообщения, успевшие загрузиться на это устройство.</string>
+    <string name="UnderGramDeletedEmpty">Пока нет удалённых сообщений</string>
+    <string name="UnderGramDeletedEmptyInfo">Сообщения, удалённые из чатов на этом устройстве, появятся здесь.</string>
+    <string name="UnderGramDeletedClear">Очистить архив</string>
+    <string name="UnderGramDeletedClearConfirm">Очистить архив удалённых сообщений?</string>
+    <string name="UnderGramDeletedUnknownDialog">Неизвестный чат</string>
+    <string name="UnderGramDeletedMedia">Медиа</string>
+    <string name="UnderGramDeletedService">Служебное сообщение</string>
+    <string name="UnderGramMaskOtherPhones">Скрывать номера других пользователей</string>
+    <string name="UnderGramMaskOtherPhonesInfo">Скрывает номера телефонов других людей в профилях и списке контактов на этом устройстве. Не влияет на то, что видят другие люди.</string>
+    <string name="UnderGramFont">Шрифт</string>
+    <string name="UnderGramFontDefault">По умолчанию (Telegram)</string>
+    <string name="UnderGramFontInter">Inter</string>
+    <string name="UnderGramFontManrope">Manrope</string>
+    <string name="UnderGramFontRubik">Rubik</string>
+    <string name="UnderGramFontJetBrainsMono">JetBrains Mono</string>
+    <string name="UnderGramFontInfo">Семейство шрифтов во всём приложении. Применяется сразу.</string>
+    <string name="UnderGramDelete">Удалить</string>
+    <string name="UnderGramCopied">Скопировано в буфер обмена</string>
+    <string name="UnderGramSender">От</string>
+    <string name="UnderGramDate">Дата</string>
+    <string name="UnderGramMediaPhoto">Фото</string>
+    <string name="UnderGramMediaVideo">Видео</string>
+    <string name="UnderGramMediaAudio">Аудио</string>
+    <string name="UnderGramMediaVoice">Голосовое сообщение</string>
+    <string name="UnderGramMediaRound">Кружочек</string>
+    <string name="UnderGramMediaDocument">Документ</string>
+    <string name="UnderGramMediaSticker">Стикер</string>
+    <string name="UnderGramMediaGif">GIF</string>
+    <string name="UnderGramMediaLocation">Геопозиция</string>
+    <string name="UnderGramMediaContact">Контакт</string>
+    <string name="UnderGramMediaPoll">Опрос</string>
+    <string name="UnderGramMediaOther">Медиа</string>
 </resources>

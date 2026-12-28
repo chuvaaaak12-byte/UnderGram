@@ -30,6 +30,7 @@ import com.exteragram.messenger.config.IntegerPref
 import com.exteragram.messenger.config.LongPref
 import com.exteragram.messenger.config.NullableStringPref
 import com.exteragram.messenger.config.PrefEnum
+import com.exteragram.messenger.config.FLOATING
 import com.exteragram.messenger.config.SHOW
 import com.exteragram.messenger.config.SanitizedIntegerPref
 import com.exteragram.messenger.config.StringPref
@@ -93,6 +94,14 @@ enum class DividerStyle(override val prefId: Int) : PrefEnum {
     HIDDEN(0),
     LINE(1),
     SEGMENTS(2)
+}
+
+enum class FontFamily(override val prefId: Int) : PrefEnum {
+    DEFAULT(0),
+    INTER(1),
+    MANROPE(2),
+    RUBIK(3),
+    JETBRAINS_MONO(4)
 }
 
 enum class AvatarCornerType {
@@ -217,6 +226,8 @@ var filterZalgo by BooleanPref(true)
 var downloadSpeedBoost by IntegerPref(0)
 var uploadSpeedBoost by BooleanPref(false)
 var hidePhoneNumber by BooleanPref(false)
+var maskOtherPhones by BooleanPref(false)
+var saveDeletedMessages by BooleanPref(true)
 var showIdAndDc by IntegerPref(1)
 var defaultProfileTab by EnumPref(DefaultProfileTab.DEFAULT)
 var hideArchiveFolder by BooleanPref(false)
@@ -288,6 +299,7 @@ var playerMode by IntegerPref(0)
 var tabletMode by IntegerPref(0)
 var tabletLeftFraction by FloatPref(0.35f)
 var useSystemFonts by BooleanPref(true)
+var fontFamily by EnumPref(FontFamily.DEFAULT)
 var gooeyAvatarAnimation by BooleanPref(true)
 var customThemes by BooleanPref(true)
 var predictiveBackIntensity by FloatPref(1.0f)
@@ -305,7 +317,7 @@ var headerBlurStyle by EnumPref(HeaderBlurStyle.PROGRESSIVE)
 var eventType by IntegerPref(0)
 var navigationDrawer by BooleanPref(false)
 var immersiveDrawerAnimation by BooleanPref(false)
-var hideNavigationBarLabels by BooleanPref(false)
+var hideNavigationBarLabels by BooleanPref(true)
 
 var showFeedTab by BooleanPref(false)
 var showFeedUnreadCounter by BooleanPref(true)
@@ -502,7 +514,7 @@ fun loadConfig() {
     synchronized(sync) {
         if (configLoaded) return
 
-        setMode(preferences.getInt("bottomNavigationBarMode", SHOW))
+        setMode(preferences.getInt("bottomNavigationBarMode", FLOATING))
 
         loadIconPacksLayout()
 
@@ -599,6 +611,15 @@ fun setLogging(enabled: Boolean) {
 }
 
 fun getCurrentLangName(): String = TranslatorUtils.getTargetLanguageTitle()
+
+fun maskPhoneNumber(phone: String?): String {
+    if (phone.isNullOrEmpty()) return ""
+    val digits = phone.filter { it.isDigit() }
+    if (digits.length < 4) return "•••"
+    val prefix = digits.take(3)
+    val suffix = digits.takeLast(2)
+    return "+$prefix ••• •• $suffix"
+}
 
 fun getDoubleTapSeekDurationMillis(): Int = when (doubleTapSeekDuration) {
     0, 1, 2 -> (doubleTapSeekDuration + 1) * 5000

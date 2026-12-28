@@ -84,6 +84,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         NEW_SLIDER_STYLE,
         NEW_SWITCH_STYLE,
         USE_SYSTEM_FONTS,
+        FONT_FAMILY,
         USE_SYSTEM_EMOJI,
         GOOEY_AVATAR_ANIMATION,
         CUSTOM_THEMES,
@@ -104,6 +105,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
     private lateinit var tabCounterModes: Array<CharSequence>
     private lateinit var dividerStyles: Array<CharSequence>
     private lateinit var glassOutlineStyles: Array<CharSequence>
+    private lateinit var fontFamilies: Array<CharSequence>
     private val headerBlurStyles = HeaderBlurStyle.entries.filter { it != HeaderBlurStyle.PROGRESSIVE || Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU }
 
     private var avatarCornersPreviewCell: AvatarCornersPreviewCell? = null
@@ -159,6 +161,13 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
             getString(R.string.GlassOutlineGlare),
             getString(R.string.GlassOutlineSolid),
             getString(R.string.GlassOutlineHidden)
+        )
+        fontFamilies = arrayOf(
+            getString(R.string.UnderGramFontDefault),
+            getString(R.string.UnderGramFontInter),
+            getString(R.string.UnderGramFontManrope),
+            getString(R.string.UnderGramFontRubik),
+            getString(R.string.UnderGramFontJetBrainsMono)
         )
     }
 
@@ -216,6 +225,8 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.Appearance)))
         items.add(UItem.asCustom(AppearanceItem.FAB_SHAPE.id, fabShapeCell).setLinkAlias("fabShape", this))
         items.add(uCheck(AppearanceItem.USE_SYSTEM_FONTS, getString(R.string.UseSystemFonts), useSystemFonts, linkAlias = "useSystemFonts"))
+        items.add(uButton(AppearanceItem.FONT_FAMILY, getString(R.string.UnderGramFont), value = fontFamilies[fontFamily.ordinal], linkAlias = "fontFamily"))
+        items.add(UItem.asShadow(getString(R.string.UnderGramFontInfo)))
         items.add(uCheck(AppearanceItem.USE_SYSTEM_EMOJI, getString(R.string.UseSystemEmoji), SharedConfig.useSystemEmoji, linkAlias = "useSystemEmoji"))
         md3Styles.fill(items)
         items.add(uCheck(AppearanceItem.GOOEY_AVATAR_ANIMATION, getString(R.string.GooeyAvatarAnimation), gooeyAvatarAnimation, linkAlias = "gooeyAvatarAnimation"))
@@ -309,6 +320,11 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
                 toggleBooleanSettingAndRefresh(item) { useSystemFonts = it }
                 handleUseSystemFontsClick()
             }
+            AppearanceItem.FONT_FAMILY ->
+                showListDialog(item, fontFamilies, getString(R.string.UnderGramFont), fontFamily.ordinal) { i ->
+                    fontFamily = FontFamily.entries[i]
+                    handleFontFamilyClick()
+                }
             AppearanceItem.USE_SYSTEM_EMOJI -> handleUseSystemEmojiClick(item)
             AppearanceItem.MD3_STYLES, AppearanceItem.NEW_LOADING_STYLE, AppearanceItem.NEW_SLIDER_STYLE, AppearanceItem.NEW_SWITCH_STYLE,
             AppearanceItem.NEW_CHAT_HEADER_STYLE, AppearanceItem.NEW_NAVIGATION_BAR_STYLE, AppearanceItem.NEW_FAB_STYLE,
@@ -419,6 +435,12 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
     private fun handleUseSystemFontsClick() {
         AndroidUtilities.clearTypefaceCache()
         parentLayout.rebuildFragments(REBUILD_FLAG_REBUILD_LAST)
+    }
+
+    private fun handleFontFamilyClick() {
+        AndroidUtilities.clearTypefaceCache()
+        parentLayout.rebuildFragments(REBUILD_FLAG_REBUILD_LAST)
+        listView.adapter?.update(true)
     }
 
     private fun currentHeaderBlurStyle() = if (headerBlurStyle in headerBlurStyles) headerBlurStyle else HeaderBlurStyle.DEFAULT

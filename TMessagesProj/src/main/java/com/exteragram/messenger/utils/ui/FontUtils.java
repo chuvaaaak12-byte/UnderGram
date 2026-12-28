@@ -23,6 +23,8 @@ import android.graphics.fonts.SystemFonts;
 import android.os.Build;
 import android.support.annotation.RequiresApi;
 
+import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.FontFamily;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
@@ -31,6 +33,7 @@ import org.telegram.messenger.LocaleController;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,6 +47,7 @@ public class FontUtils {
     private static final int WEIGHT_BOLD = 700;
     private static final int WEIGHT_EXTRA_BOLD = 800;
     public static final String SANS_SERIF = "sans-serif";
+    private static final HashMap<String, Typeface> undergramTypefaces = new HashMap<>();
     private static final String ROBOTO_METRICS_TEST_TEXT = "Hamburgefontsiv0123456789";
     private static final float ROBOTO_METRICS_MAX_DIFFERENCE = 0.01f;
     public static boolean loadSystemEmojiFailed = false;
@@ -304,6 +308,91 @@ public class FontUtils {
         }
 
         return Typeface.create(base, italic ? Typeface.ITALIC : Typeface.NORMAL);
+    }
+
+    private static Typeface buildCustomTypeface(String assetPath, int weight, boolean italic) {
+        String key = assetPath + "#" + weight + "#" + italic;
+        Typeface cached = undergramTypefaces.get(key);
+        if (cached != null) {
+            return cached;
+        }
+        try {
+            Typeface typeface = null;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                Typeface.Builder builder = new Typeface.Builder(ApplicationLoader.applicationContext.getAssets(), assetPath);
+                builder.setWeight(weight);
+                builder.setItalic(italic);
+                try {
+                    builder.setVariationSettings("'wght' " + weight);
+                } catch (Throwable ignore) {
+                }
+                typeface = builder.build();
+            }
+            if (typeface == null) {
+                typeface = Typeface.createFromAsset(ApplicationLoader.applicationContext.getAssets(), assetPath);
+            }
+            if (typeface != null) {
+                undergramTypefaces.put(key, typeface);
+            }
+            return typeface;
+        } catch (Throwable e) {
+            FileLog.e(e);
+            return null;
+        }
+    }
+
+    /**
+     * Returns a typeface for the custom UnderGram font family selected in settings,
+     * taking weight and italic style from Telegram's standard asset path.
+     */
+    public static Typeface getCustomTypeface(String assetPath) {
+        FontFamily family;
+        try {
+            family = ExteraConfig.getFontFamily();
+        } catch (Throwable e) {
+            return null;
+        }
+        if (family == null || family == FontFamily.DEFAULT) {
+            return null;
+        }
+        String regular;
+        String italicFile;
+        switch (family) {
+            case INTER:
+                regular = "fonts/ug/inter_regular.ttf";
+                italicFile = "fonts/ug/inter_italic.ttf";
+                break;
+            case MANROPE:
+                regular = "fonts/ug/manrope_regular.ttf";
+                italicFile = regular;
+                break;
+            case RUBIK:
+                regular = "fonts/ug/rubik_regular.ttf";
+                italicFile = "fonts/ug/rubik_italic.ttf";
+                break;
+            case JETBRAINS_MONO:
+                regular = "fonts/ug/jetbrainsmono_regular.ttf";
+                italicFile = "fonts/ug/jetbrainsmono_italic.ttf";
+                break;
+            default:
+                return null;
+        }
+        boolean italic = assetPath != null && assetPath.contains("italic");
+        int weight = 400;
+        if (assetPath != null) {
+            if (assetPath.contains("extrabold")) {
+                weight = 800;
+            } else if (assetPath.contains("condensedbold") || assetPath.contains("bold")) {
+                weight = 700;
+            } else if (assetPath.contains("medium")) {
+                weight = 500;
+            }
+        }
+        Typeface typeface = buildCustomTypeface(italic ? italicFile : regular, weight, italic);
+        if (typeface == null && italic) {
+            typeface = buildCustomTypeface(regular, weight, false);
+        }
+        return typeface;
     }
 
     public static Typeface getSystemTypeface(String assetPath) {

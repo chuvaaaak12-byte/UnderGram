@@ -8053,6 +8053,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     (ExteraConfig.getHidePhoneNumber() && user.id == UserConfig.getInstance(currentAccount).getClientUserId())) {
                 return false;
             }
+            if (position == phoneRow && ExteraConfig.getMaskOtherPhones() && user.id != UserConfig.getInstance(currentAccount).getClientUserId()) {
+                return false;
+            }
 
             if (position == phoneRow && user.phone.startsWith("888")) {
                 final TL_fragment.TL_inputCollectiblePhone input = new TL_fragment.TL_inputCollectiblePhone();
@@ -14451,11 +14454,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         String text;
                         TLRPC.User user = getMessagesController().getUser(userId);
                         String phoneNumber;
+                        final boolean maskOtherPhone = ExteraConfig.getMaskOtherPhones() && user != null && user.id != UserConfig.getInstance(currentAccount).getClientUserId();
                         if (user != null && !TextUtils.isEmpty(vcardPhone)) {
-                            text = PhoneFormat.getInstance().format("+" + vcardPhone);
+                            text = maskOtherPhone ? ExteraConfig.maskPhoneNumber(vcardPhone) : PhoneFormat.getInstance().format("+" + vcardPhone);
                             phoneNumber = vcardPhone;
                         } else if (user != null && !TextUtils.isEmpty(user.phone) && !(ExteraConfig.getHidePhoneNumber() && user.id == UserConfig.getInstance(currentAccount).getClientUserId())) {
-                            text = PhoneFormat.getInstance().format("+" + user.phone);
+                            text = maskOtherPhone ? ExteraConfig.maskPhoneNumber(user.phone) : PhoneFormat.getInstance().format("+" + user.phone);
                             phoneNumber = user.phone;
                         } else {
                             text = LocaleController.getString(R.string.PhoneHidden);

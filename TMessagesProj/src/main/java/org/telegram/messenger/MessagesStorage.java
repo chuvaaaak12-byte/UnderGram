@@ -14893,6 +14893,11 @@ public class MessagesStorage extends BaseController {
                     broadcastScheduledMessagesChange(dialogsToUpdate.get(a));
                 }
             } else {
+                try {
+                    com.exteragram.messenger.undergram.DeletedMessagesArchive.captureFromDatabase(this, currentAccount, dialogId, messages);
+                } catch (Throwable e) {
+                    FileLog.e(e);
+                }
                 long currentUser = getUserConfig().getClientUserId();
 
                 ArrayList<Integer> unknownMessages = new ArrayList<>(messages);

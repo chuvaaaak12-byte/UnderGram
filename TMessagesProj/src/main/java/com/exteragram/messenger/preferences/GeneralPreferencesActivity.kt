@@ -62,12 +62,14 @@ class GeneralPreferencesActivity : BasePreferencesActivity() {
         UPLOAD_SPEED_BOOST,
         CUSTOM_SAVE_PATH,
         HIDE_PHONE_NUMBER,
+        MASK_OTHER_PHONES,
         SHOW_ID_AND_DC,
         DEFAULT_PROFILE_TAB,
         HIDE_ARCHIVE_FOLDER,
         ARCHIVE_ON_PULL,
         DISABLE_UNARCHIVE_SWIPE,
-        DISABLE_NOTIFICATION_DELAY;
+        DISABLE_NOTIFICATION_DELAY,
+        SAVE_DELETED_MESSAGES;
 
         val id: Int = ordinal + 1
     }
@@ -134,6 +136,9 @@ class GeneralPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asHeader(getString(R.string.MainTabsProfile)))
         items.add(uCheck(GeneralItem.RELATIVE_LAST_SEEN, getString(R.string.RelativeLastSeen), relativeLastSeen, LocaleController.formatDateOnline(fiveMinutesAgo.toLong(), null, BooleanArray(1)), linkAlias = "relativeLastSeen", multiline = false))
         items.add(uCheck(GeneralItem.HIDE_PHONE_NUMBER, getString(R.string.HidePhoneNumber), hidePhoneNumber, linkAlias = "hidePhoneNumber"))
+        items.add(uCheck(GeneralItem.MASK_OTHER_PHONES, getString(R.string.UnderGramMaskOtherPhones), maskOtherPhones, linkAlias = "maskOtherPhones"))
+        items.add(uCheck(GeneralItem.SAVE_DELETED_MESSAGES, getString(R.string.UnderGramDeletedMessages), saveDeletedMessages, linkAlias = "saveDeletedMessages"))
+        items.add(UItem.asShadow(getString(R.string.UnderGramDeletedMessagesInfo)))
         items.add(uButton(GeneralItem.DEFAULT_PROFILE_TAB, getString(R.string.DefaultProfileTab), value = profileTabs[defaultProfileTab.ordinal], linkAlias = "defaultProfileTab"))
         items.add(uButton(GeneralItem.SHOW_ID_AND_DC, getString(R.string.ShowIdAndDc), value = idOptions[showIdAndDc], linkAlias = "showIdAndDc"))
         items.add(UItem.asShadow(getString(R.string.ShowIdAndDcInfo)))
@@ -180,6 +185,10 @@ class GeneralPreferencesActivity : BasePreferencesActivity() {
                 toggleBooleanSettingAndRefresh(item) { hidePhoneNumber = it }
                 handleHidePhoneNumberClick()
             }
+            GeneralItem.MASK_OTHER_PHONES -> {
+                toggleBooleanSettingAndRefresh(item) { maskOtherPhones = it }
+                parentLayout.rebuildFragments(0)
+            }
             GeneralItem.SHOW_ID_AND_DC ->
                 showListDialog(item, idOptions, getString(R.string.ShowIdAndDc), showIdAndDc) { i ->
                     showIdAndDc = i
@@ -195,6 +204,7 @@ class GeneralPreferencesActivity : BasePreferencesActivity() {
             }
             GeneralItem.ARCHIVE_ON_PULL -> toggleBooleanSettingAndRefresh(item) { archiveOnPull = it }
             GeneralItem.DISABLE_UNARCHIVE_SWIPE -> toggleBooleanSettingAndRefresh(item) { disableUnarchiveSwipe = it }
+            GeneralItem.SAVE_DELETED_MESSAGES -> toggleBooleanSettingAndRefresh(item) { saveDeletedMessages = it }
             else -> {}
         }
     }
