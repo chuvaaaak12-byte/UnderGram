@@ -338,7 +338,7 @@ public class DeletedMessagesArchive {
             if (dialogId == 0) {
                 return "";
             }
-            int selfId = UserConfig.getInstance(account).getClientUserId();
+            long selfId = UserConfig.getInstance(account).getClientUserId();
             if (dialogId == selfId) {
                 return LocaleController.getString(R.string.SavedMessages);
             }

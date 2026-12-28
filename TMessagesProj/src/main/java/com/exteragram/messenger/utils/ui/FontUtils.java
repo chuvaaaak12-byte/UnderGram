@@ -323,7 +323,7 @@ public class FontUtils {
                 builder.setWeight(weight);
                 builder.setItalic(italic);
                 try {
-                    builder.setVariationSettings("'wght' " + weight);
+                    builder.setFontVariationSettings("'wght' " + weight);
                 } catch (Throwable ignore) {
                 }
                 typeface = builder.build();
